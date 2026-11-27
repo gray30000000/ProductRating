@@ -213,6 +213,19 @@ grant execute on function public.join_group(text) to authenticated;
 grant execute on function public.reset_invite_code(uuid) to authenticated;
 
 -- ---------------------------------------------------------------------------
+-- Table access for signed-in users
+-- (Newer Supabase projects don't expose new tables to the API automatically.
+-- Row level security below still limits which rows each user can touch.)
+-- ---------------------------------------------------------------------------
+
+grant usage on schema public to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, update, delete on public.groups to authenticated;
+grant select, delete on public.group_members to authenticated;
+grant select, insert, update on public.products to authenticated;
+grant select, insert, update, delete on public.ratings to authenticated;
+
+-- ---------------------------------------------------------------------------
 -- Row level security
 -- ---------------------------------------------------------------------------
 
