@@ -3,15 +3,14 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../core/auth.service';
 import { errorMessage } from '../core/supabase';
-import { Icon } from '../shared/icon';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, Icon],
+  imports: [FormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="login">
-      <div class="brand-mark"><app-icon name="star" [size]="40" [filled]="true" /></div>
+      <img class="brand-mark" src="icons/icon.svg" alt="" />
       <h1>Product Rating</h1>
       <p class="muted">Scan it, snap it, rate it — and see what your friends think.</p>
 

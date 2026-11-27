@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { SwUpdate } from '@angular/service-worker';
 import { AuthService } from './core/auth.service';
 import { ToastService } from './core/toast.service';
 import { Icon } from './shared/icon';
@@ -26,6 +27,13 @@ import { Icon } from './shared/icon';
       </nav>
     }
 
+    @if (updateReady()) {
+      <div class="update-banner" role="status">
+        <span>A new version is available.</span>
+        <button class="btn primary sm" type="button" (click)="reload()">Update</button>
+      </div>
+    }
+
     @if (toast.message(); as m) {
       <div class="toast" [class.error]="m.error" role="status" aria-live="polite">{{ m.text }}</div>
     }
@@ -35,6 +43,8 @@ export class App {
   protected auth = inject(AuthService);
   protected toast = inject(ToastService);
   private router = inject(Router);
+  private swUpdate = inject(SwUpdate);
+  protected updateReady = signal(false);
 
   constructor() {
     // Back from an emailed login link: continue to the page that asked for login (e.g. an invite link).
@@ -43,5 +53,19 @@ export class App {
       const url = this.auth.takeReturnUrl();
       if (url) void this.router.navigateByUrl(url, { replaceUrl: true });
     });
+
+    // Installed app: offer to reload when a new version has been deployed.
+    if (this.swUpdate.isEnabled) {
+      this.swUpdate.versionUpdates.subscribe((e) => {
+        if (e.type === 'VERSION_READY') this.updateReady.set(true);
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') void this.swUpdate.checkForUpdate().catch(() => undefined);
+      });
+    }
+  }
+
+  protected reload(): void {
+    document.location.reload();
   }
 }

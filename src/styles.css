@@ -567,13 +567,9 @@ textarea.input {
 }
 .brand-mark {
   margin: 0 auto;
-  width: 72px;
-  height: 72px;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  background: var(--accent);
-  color: #fff;
+  width: 88px;
+  height: 88px;
+  filter: drop-shadow(0 6px 16px rgb(217 82 26 / 0.3));
 }
 .steps {
   padding-left: 1.2em;
@@ -624,6 +620,26 @@ textarea.input {
   background: var(--accent);
   color: #fff;
   box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.update-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  top: max(12px, env(safe-area-inset-top));
+  z-index: 40;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+  font-weight: 600;
 }
 
 .toast {

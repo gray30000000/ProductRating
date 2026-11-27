@@ -69,6 +69,21 @@ to GitHub Pages is the easiest way.
 
 The app uses hash URLs (`…/#/groups`) so links and page reloads work on GitHub Pages without server-side routing.
 
+### 4. Install it on your phone
+
+The app is a Progressive Web App (manifest, icons and an Angular service worker), so it can be installed
+and opens full-screen like a normal app:
+
+- **Android (Chrome)**: open the site, then tap **Install app** in the banner or ⋮ menu.
+- **iPhone (Safari)**: open the site, tap **Share → Add to Home Screen**.
+
+On iPhone, an installed app keeps its own storage, so a login link from the email opens in Safari instead of
+the app. Sign in by typing the code from the email instead (see setup step 1.4 for adding the code to the email).
+
+When a new version is deployed, the installed app shows an **Update** banner the next time it's opened.
+
+The logo source is [`public/icons/icon.svg`](public/icons/icon.svg).
+
 ## Project layout
 
 ```
